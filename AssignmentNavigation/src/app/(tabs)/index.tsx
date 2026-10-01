@@ -9,13 +9,13 @@ export default function IndexScreen() {
   return (
     <View style={styles.pageContainer}>
       <Button
-        title="etw"
+        title="Send/Sent Emails"
         onPress={() => {
           router.push("/send");
         }}
       ></Button>
       <Button
-        title="etw"
+        title="Received Emails"
         onPress={() => {
           router.push("/receive");
         }}
