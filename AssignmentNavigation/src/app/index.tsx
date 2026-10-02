@@ -8,7 +8,10 @@ import { StyleSheet, Text, View } from "react-native";
 export default function IndexScreen() {
   const router = useRouter();
   const [name, setName] = useState<string>("");
-  const [activity, setActivity] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+
+  const [newName, setNewName] = useState<string>("");
+  const [newPassword, setNewPassword] = useState<string>("");
 
   type user = {
     username: string;
@@ -34,21 +37,43 @@ export default function IndexScreen() {
   ];
 
   const openTabNav = () => {
-    if (name != "" && activity != "") {
+    if (name != "" && password != "") {
       setName(name);
-      router.push({ pathname: "/(tabs)", params: { name, activity } });
-    } else alert("Please enter your name and activity");
+      router.push({ pathname: "/(tabs)", params: { name, password } });
+    } else alert("Please enter your name and password");
   };
 
+  const createAccount = () => {
+    if (newName != "" && newPassword != "") {
+      setName(name);
+      router.push({ pathname: "/(tabs)", params: { name, password } });
+    } else alert("Please enter your name and password");
+  };
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Welcome to the App</Text>
-      <TextField placeholder="Name" value={name} onChangeText={setName} />
+      <Text style={styles.text}>Login</Text>
+      <TextField placeholder="Username" value={name} onChangeText={setName} />
 
       <TextField
-        placeholder="Activity"
-        value={activity}
-        onChangeText={setActivity}
+        placeholder="Password"
+        value={password}
+        onChangeText={setPassword}
+      />
+
+      <Button title="Continue" onPress={openTabNav} />
+
+      {/*Create account below and login above */}
+      <Text style={[styles.text, { paddingTop: 50 }]}>Create Account</Text>
+      <TextField
+        placeholder="Username"
+        value={name}
+        onChangeText={setNewName}
+      />
+
+      <TextField
+        placeholder="Password"
+        value={password}
+        onChangeText={setNewPassword}
       />
 
       <Button title="Continue" onPress={openTabNav} />
