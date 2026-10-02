@@ -9,6 +9,8 @@ type propsType = {
   textColor?: string; // optional
   underlayColor?: string;
   onPress: () => void;
+  height?: number;
+  width?: number;
 };
 
 const Button: React.FC<propsType> = ({
@@ -16,11 +18,16 @@ const Button: React.FC<propsType> = ({
   color = colors.primary,
   textColor = colors.darkbackground,
   underlayColor = colors.darkgrey,
+  height = 90,
+  width = 200,
   onPress,
 }) => {
   return (
     <TouchableHighlight
-      style={[styles.buttonContainer, { backgroundColor: color }]}
+      style={[
+        styles.buttonContainer,
+        { backgroundColor: color, height: height, width: width },
+      ]}
       onPress={onPress}
       underlayColor={underlayColor}
     >
@@ -33,18 +40,18 @@ export default Button;
 
 const styles = StyleSheet.create({
   buttonContainer: {
-    height: 30,
-    width: 120,
     borderWidth: 2,
     borderRadius: 10,
     borderColor: colors.darkgrey,
-    // justifyContent: "center",
     alignItems: "center",
-    //marginStart: 10,
+    justifyContent: "center",
     marginTop: 10,
     marginHorizontal: 5,
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: 32,
+    fontStyle: "italic",
+    fontWeight: "600",
+    textAlign: "center",
   },
 });
