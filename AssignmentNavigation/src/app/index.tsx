@@ -13,6 +13,29 @@ export default function IndexScreen() {
   const [newName, setNewName] = useState<string>("");
   const [newPassword, setNewPassword] = useState<string>("");
 
+  type user = {
+    username: string;
+    password: string;
+    sentEmails: email[] | null;
+    receivedEmails: email[] | null;
+  };
+
+  type email = {
+    title: string;
+    body: string;
+    from: string;
+    to: string;
+  };
+
+  const USERS: user[] = [
+    {
+      username: "Tanmay",
+      password: "Passsword123",
+      sentEmails: null,
+      receivedEmails: null,
+    },
+  ];
+
   const openTabNav = () => {
     if (name != "" && password != "") {
       setName(name);

@@ -1,15 +1,25 @@
-import { StyleSheet, Text, View } from "react-native";
-import React from "react";
-import colors from "@/styles/colors";
-import defaultStyles from "@/styles/defaultStyles";
-import { useLocalSearchParams } from "expo-router";
+import { View, Text } from "react-native";
+import styles from "@/styles/defaultStyles";
+import { useRouter } from "expo-router";
+import Button from "@/components/Button";
 
-export default function HomeScreen() {
-  const { name, activity } = useLocalSearchParams();
+export default function IndexScreen() {
+  const router = useRouter();
+
   return (
-    <View style={defaultStyles.pageContainer}>
-      <Text style={defaultStyles.titleText}>All about {name}</Text>
-      <Text style={defaultStyles.bodyText}>Best Home Page</Text>
+    <View style={styles.pageContainer}>
+      <Button
+        title="Send/Sent Emails"
+        onPress={() => {
+          router.push("/send");
+        }}
+      ></Button>
+      <Button
+        title="Received Emails"
+        onPress={() => {
+          router.push("/receive");
+        }}
+      ></Button>
     </View>
   );
 }
