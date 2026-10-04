@@ -1,8 +1,10 @@
 import Button from "@/components/Button";
 import TextField from "@/components/TextField";
 import colors from "@/styles/colors";
+import { useUsers } from "@/UsersContext";
+import { UsersProvider, User, Email } from "@/UsersContext";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 export default function IndexScreen() {
@@ -13,32 +15,21 @@ export default function IndexScreen() {
   const [newName, setNewName] = useState<string>("");
   const [newPassword, setNewPassword] = useState<string>("");
 
-  type user = {
-    username: string;
-    password: string;
-    sentEmails: email[] | null;
-    receivedEmails: email[] | null;
-  };
+  const { addUser } = useUsers();
 
-  type email = {
-    title: string;
-    body: string;
-    from: string;
-    to: string;
-  };
+  addUser({
+    username: "Tanmay",
+    password: "Passsword123",
+    sentEmails: null,
+    receivedEmails: null,
+  });
 
-  const USERS: user[] = [
-    {
-      username: "Tanmay",
-      password: "Passsword123",
-      sentEmails: null,
-      receivedEmails: null,
-    },
-  ];
+  user
 
   const openTabNav = () => {
     if (name != "" && password != "") {
       setName(name);
+
       router.push({ pathname: "/(tabs)", params: { name, password } });
     } else alert("Please enter your name and password");
   };
