@@ -17,15 +17,6 @@ export default function IndexScreen() {
 
   const { addUser } = useUsers();
 
-  addUser({
-    username: "Tanmay",
-    password: "Passsword123",
-    sentEmails: null,
-    receivedEmails: null,
-  });
-
-  user
-
   const openTabNav = () => {
     if (name != "" && password != "") {
       setName(name);
@@ -37,6 +28,12 @@ export default function IndexScreen() {
   const createAccount = () => {
     if (newName != "" && newPassword != "") {
       setName(name);
+      addUser({
+        username: newName,
+        password: newPassword,
+        sentEmails: null,
+        receivedEmails: null,
+      });
       router.push({ pathname: "/(tabs)", params: { name, password } });
     } else alert("Please enter your name and password");
   };
@@ -57,13 +54,13 @@ export default function IndexScreen() {
       <Text style={[styles.text, { paddingTop: 50 }]}>Create Account</Text>
       <TextField
         placeholder="Username"
-        value={name}
+        value={newName}
         onChangeText={setNewName}
       />
 
       <TextField
         placeholder="Password"
-        value={password}
+        value={newPassword}
         onChangeText={setNewPassword}
       />
 

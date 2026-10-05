@@ -18,6 +18,7 @@ export type Email = {
   body: string;
   from: string;
   to: string;
+  id: string;
 };
 
 type UserContextValue = {
