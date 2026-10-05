@@ -1,8 +1,10 @@
 import Button from "@/components/Button";
 import TextField from "@/components/TextField";
 import colors from "@/styles/colors";
+import { useUsers } from "@/UsersContext";
+import { UsersProvider, User, Email } from "@/UsersContext";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 export default function IndexScreen() {
@@ -13,32 +15,12 @@ export default function IndexScreen() {
   const [newName, setNewName] = useState<string>("");
   const [newPassword, setNewPassword] = useState<string>("");
 
-  type user = {
-    username: string;
-    password: string;
-    sentEmails: email[] | null;
-    receivedEmails: email[] | null;
-  };
-
-  type email = {
-    title: string;
-    body: string;
-    from: string;
-    to: string;
-  };
-
-  const USERS: user[] = [
-    {
-      username: "Tanmay",
-      password: "Passsword123",
-      sentEmails: null,
-      receivedEmails: null,
-    },
-  ];
+  const { addUser } = useUsers();
 
   const openTabNav = () => {
     if (name != "" && password != "") {
       setName(name);
+
       router.push({ pathname: "/(tabs)", params: { name, password } });
     } else alert("Please enter your name and password");
   };
@@ -46,6 +28,12 @@ export default function IndexScreen() {
   const createAccount = () => {
     if (newName != "" && newPassword != "") {
       setName(name);
+      addUser({
+        username: newName,
+        password: newPassword,
+        sentEmails: null,
+        receivedEmails: null,
+      });
       router.push({ pathname: "/(tabs)", params: { name, password } });
     } else alert("Please enter your name and password");
   };
@@ -66,13 +54,13 @@ export default function IndexScreen() {
       <Text style={[styles.text, { paddingTop: 50 }]}>Create Account</Text>
       <TextField
         placeholder="Username"
-        value={name}
+        value={newName}
         onChangeText={setNewName}
       />
 
       <TextField
         placeholder="Password"
-        value={password}
+        value={newPassword}
         onChangeText={setNewPassword}
       />
 
