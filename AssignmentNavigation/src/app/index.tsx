@@ -15,26 +15,56 @@ export default function IndexScreen() {
   const [newName, setNewName] = useState<string>("");
   const [newPassword, setNewPassword] = useState<string>("");
 
-  const { addUser } = useUsers();
+  const { addUser, users } = useUsers();
+
+  addUser({
+    username: "tanav",
+    password: "password123",
+    sentEmails: [
+      {
+        title: "string",
+        body: "string",
+        from: "string",
+        to: "string",
+        id: "string",
+      },
+    ],
+    receivedEmails: {},
+  });
 
   const openTabNav = () => {
     if (name != "" && password != "") {
-      setName(name);
-
-      router.push({ pathname: "/(tabs)", params: { name, password } });
+      var correctPassword = false;
+      for (let i = 0; i < users.length; i++) {
+        if (name == users[i].username) {
+          if (password == users[i].password) {
+            setName(name);
+            router.push({ pathname: "/(tabs)", params: { name, password } });
+          } else alert("Your username or password is incorrect");
+        }
+      }
     } else alert("Please enter your name and password");
   };
 
   const createAccount = () => {
     if (newName != "" && newPassword != "") {
-      setName(name);
-      addUser({
-        username: newName,
-        password: newPassword,
-        sentEmails: null,
-        receivedEmails: null,
-      });
-      router.push({ pathname: "/(tabs)", params: { name, password } });
+      var noOverlaps = true;
+      for (let i = 0; i < users.length; i++) {
+        if (newName == users[i].username) {
+          noOverlaps = false;
+        }
+      }
+      if (noOverlaps) {
+        setName(name);
+        addUser({
+          username: newName,
+          password: newPassword,
+          sentEmails: null,
+          receivedEmails: null,
+        });
+        //router.push({ pathname: "/(tabs)", params: { name, password } });
+        console.log("goon created");
+      }
     } else alert("Please enter your name and password");
   };
   return (
@@ -64,7 +94,7 @@ export default function IndexScreen() {
         onChangeText={setNewPassword}
       />
 
-      <Button title="Continue" onPress={openTabNav} />
+      <Button title="Continue" onPress={createAccount} />
     </View>
   );
 }
