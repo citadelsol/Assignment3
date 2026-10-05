@@ -1,6 +1,6 @@
 import { View, Text, FlatList } from "react-native";
 import styles from "@/styles/defaultStyles";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import Button from "@/components/Button";
 import ListItem from "@/components/ListItemEmail";
 import ListItemSeparator from "@/components/ListItemSeparatorEmail";
@@ -13,6 +13,8 @@ export default function ReceiveScreen() {
 
   const [selectedId, setSelectedId] = useState<string>("");
   const { users } = useUsers();
+
+  const { name } = useLocalSearchParams();
 
   return (
     <View style={styles.pageContainer}>

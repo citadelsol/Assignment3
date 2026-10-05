@@ -34,7 +34,7 @@ export default function IndexScreen() {
         sentEmails: null,
         receivedEmails: null,
       });
-      router.push({ pathname: "/(tabs)", params: { name, password } });
+      router.push({ pathname: "/(tabs)", params: { name } });
     } else alert("Please enter your name and password");
   };
   return (
