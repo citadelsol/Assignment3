@@ -18,7 +18,7 @@ type propsType = {
 
 const TextField: React.FC<propsType> = ({
   placeholder,
-  placeholderTextColor = colors.textondark,
+  placeholderTextColor = colors.text,
   borderColor = colors.primary,
   value,
   onChangeText,

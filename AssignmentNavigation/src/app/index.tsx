@@ -72,14 +72,14 @@ export default function IndexScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.darkbackground,
+    backgroundColor: colors.lightbackground,
     justifyContent: "center",
     alignItems: "center",
   },
   text: {
     fontSize: 24,
     fontWeight: "bold",
-    color: colors.textondark,
+    color: colors.text,
     marginBottom: 20,
   },
 });

@@ -10,6 +10,7 @@ import { Card } from "react-native-paper";
 
 export default function ReceiveScreen() {
   const router = useRouter();
+  const myArray = [1, 2, 3, 4, 5, 6, 7, 10];
 
   const [selectedId, setSelectedId] = useState<string>("");
   const { users } = useUsers();
