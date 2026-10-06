@@ -25,14 +25,39 @@ export default function IndexScreen() {
     } else alert("Please enter your name and password");
   };
 
+  useEffect(() => {
+    addUser({
+      username: "tanav",
+      password: "password123",
+      sentEmails: [
+        {
+          title: "excuse me sir",
+          body: "i think theres someone youve confused me for",
+          from: "tanav",
+          to: "charlie",
+          id: "0",
+        },
+      ],
+      receivedEmails: [
+        {
+          title: "i really dont belong here",
+          body: "im sure youve heard the tune before",
+          from: "charlie",
+          to: "tanav",
+          id: "0",
+        },
+      ],
+    });
+  }, [addUser]);
+
   const createAccount = () => {
     if (newName != "" && newPassword != "") {
       setName(name);
       addUser({
         username: newName,
         password: newPassword,
-        sentEmails: null,
-        receivedEmails: null,
+        sentEmails: [],
+        receivedEmails: [],
       });
       router.push({ pathname: "/(tabs)", params: { name } });
     } else alert("Please enter your name and password");

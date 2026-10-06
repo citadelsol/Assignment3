@@ -9,8 +9,8 @@ import {
 export type User = {
   username: string;
   password: string;
-  sentEmails: Email[] | null;
-  receivedEmails: Email[] | null;
+  sentEmails: Email[];
+  receivedEmails: Email[];
 };
 
 export type Email = {

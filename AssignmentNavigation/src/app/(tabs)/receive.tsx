@@ -16,28 +16,28 @@ export default function ReceiveScreen() {
 
   const { name } = useLocalSearchParams();
 
-  return (
-    <View style={styles.pageContainer}>
-      <FlatList
-        data={users. /* specific user */ .receivedEmails}
-        keyExtractor={(item: Email) => item.id}
-        extraData={selectedId}
-        ItemSeparatorComponent={() => <ListItemSeparator color="#3c0d41" />}
-        renderItem={({ item }) => (
-          <ListItem
-            item={item}
-            isSelected={item.id === selectedId}
-            onPress={/* open page */}
-          ></ListItem>
-        )}
-      />
-
-      <Card>
-        <Card.Title title={/* selectedId to Email title somehow */}/>
-        <Card.Content>
-          <Text>{/* selectedId to Email body somehow */}</Text>
-        </Card.Content>
-      </Card>
-    </View>
-  );
+  //return (
+  //  <View style={styles.pageContainer}>
+  //    <FlatList
+  //      data={users. /* specific user */ .receivedEmails}
+  //      keyExtractor={(item: Email) => item.id}
+  //      extraData={selectedId}
+  //      ItemSeparatorComponent={() => <ListItemSeparator color="#3c0d41" />}
+  //      renderItem={({ item }) => (
+  //        <ListItem
+  //          item={item}
+  //          isSelected={item.id === selectedId}
+  //          onPress={/* open page */}
+  //        ></ListItem>
+  //      )}
+  //    />
+  //
+  //    <Card>
+  //      <Card.Title title={/* selectedId to Email title somehow */}/>
+  //      <Card.Content>
+  //        <Text>{/* selectedId to Email body somehow */}</Text>
+  //      </Card.Content>
+  //    </Card>
+  //  </View>
+  //);
 }
