@@ -15,7 +15,7 @@ export default function ReceiveScreen() {
   const [selectedId, setSelectedId] = useState<string>("");
   const { users } = useUsers();
 
-    return (
+  return (
     <View style={styles.pageContainer}>
       <FlatList
         data={users. /* specific user */ .receivedEmails}
@@ -30,7 +30,6 @@ export default function ReceiveScreen() {
           ></ListItem>
         )}
       />
-
 
       <Card>
         <Card.Title title={/* selectedId to Email title somehow */}/>

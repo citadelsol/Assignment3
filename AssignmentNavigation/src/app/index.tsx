@@ -16,21 +16,30 @@ export default function IndexScreen() {
   const [newPassword, setNewPassword] = useState<string>("");
 
   const { addUser, users } = useUsers();
-
-  addUser({
-    username: "tanav",
-    password: "password123",
-    sentEmails: [
-      {
-        title: "string",
-        body: "string",
-        from: "string",
-        to: "string",
-        id: "string",
-      },
-    ],
-    receivedEmails: {},
-  });
+  useEffect(() => {
+    addUser({
+      username: "tanav",
+      password: "password123",
+      sentEmails: [
+        {
+          title: "excuse me sir",
+          body: "i think theres someone youve confused me for",
+          from: "tanav",
+          to: "charlie",
+          id: "string",
+        },
+      ],
+      receivedEmails: [
+        {
+          title: "i really dont belong here",
+          body: "im sure youve heard the tune before",
+          from: "charlie",
+          to: "tanav",
+          id: "string",
+        },
+      ],
+    });
+  }, [addUser]);
 
   const openTabNav = () => {
     if (name != "" && password != "") {
