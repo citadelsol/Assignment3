@@ -16,7 +16,7 @@ const ListItemSeparator: React.FC<propType> = ({ color }) => {
       style={[
         styles.separator,
         {
-          backgroundColor: color || colors.primarylight,
+          backgroundColor: color || colors.lightbackground,
         },
       ]}
     />

@@ -46,6 +46,95 @@ export default function IndexScreen() {
     } else alert("Please enter your name and password");
   };
 
+  useEffect(() => {
+    addUser({
+      username: "tanav",
+      password: "password123",
+      sentEmails: [
+        {
+          title: "excuse me sir",
+          body: "i think theres someone youve confused me for",
+          from: "tanav",
+          to: "charlie",
+          id: "0",
+        },
+        {
+          title: "excuse me sir 2",
+          body: "i think theres someone youve confused me for",
+          from: "tanav",
+          to: "charlie",
+          id: "1",
+        },
+        {
+          title: "excuse me sir 3",
+          body: "i think theres someone youve confused me for",
+          from: "tanav",
+          to: "charlie",
+          id: "2",
+        },
+        {
+          title: "excuse me sir 4",
+          body: "i think theres someone youve confused me for",
+          from: "tanav",
+          to: "charlie",
+          id: "3",
+        },
+        {
+          title: "excuse me sir 5",
+          body: "i think theres someone youve confused me for",
+          from: "tanav",
+          to: "charlie",
+          id: "4",
+        },
+        {
+          title: "excuse me sir 6",
+          body: "i think theres someone youve confused me for",
+          from: "tanav",
+          to: "charlie",
+          id: "5",
+        },
+        {
+          title: "excuse me sir 7",
+          body: "i think theres someone youve confused me for",
+          from: "tanav",
+          to: "charlie",
+          id: "6",
+        },
+      ],
+      receivedEmails: [
+        {
+          title: "i really dont belong here",
+          body: "im sure youve heard the tune before",
+          from: "charlie",
+          to: "tanav",
+          id: "0",
+        },
+      ],
+    });
+    
+    addUser({
+      username: "tanmay",
+      password: "password456",
+      sentEmails: [
+        {
+          title: "i really dont belong here",
+          body: "im sure youve heard the tune before",
+          from: "charlie",
+          to: "tanav",
+          id: "0",
+        },],
+      receivedEmails: [
+        {
+          title: "excuse me sir 7",
+          body: "i think theres someone youve confused me for",
+          from: "tanav",
+          to: "charlie",
+          id: "6",
+        },
+      ],
+    });
+  }, [addUser]);
+
   const createAccount = () => {
     if (newName != "" && newPassword != "") {
       var noOverlaps = true;
