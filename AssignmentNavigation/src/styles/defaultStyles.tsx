@@ -19,13 +19,13 @@ const defaultStyles = StyleSheet.create({
   },
   inputBoxes: {
     padding: 5,
-    width: 300,
-    height: 40,
+    width: 350,
     marginVertical: 5,
     borderWidth: 2,
     fontSize: 16,
     color: colors.primarylight,
     borderRadius: 5,
+    textAlign: "center",
   },
 });
 

@@ -14,6 +14,7 @@ type propsType = {
   borderColor?: string;
   value: string; // The current value of the TextField
   onChangeText: (newValue: string) => void; // The function to update the value
+  height?: number;
 };
 
 const TextField: React.FC<propsType> = ({
@@ -22,11 +23,12 @@ const TextField: React.FC<propsType> = ({
   borderColor = colors.primary,
   value,
   onChangeText,
+  height = 40,
 }) => {
   return (
     <View>
       <TextInput
-        style={[defaultStyles.inputBoxes, { borderColor: borderColor }]}
+        style={[defaultStyles.inputBoxes, { borderColor: borderColor, height: height }]}
         placeholder={placeholder}
         placeholderTextColor={placeholderTextColor}
         value={value}

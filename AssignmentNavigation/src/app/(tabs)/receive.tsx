@@ -1,4 +1,4 @@
-import { View, Text, FlatList } from "react-native";
+import { View, Text, FlatList, ScrollView } from "react-native";
 import styles from "@/styles/defaultStyles";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Button from "@/components/Button";
@@ -7,37 +7,63 @@ import ListItemSeparator from "@/components/ListItemSeparatorEmail";
 import { Email, useUsers } from "@/UsersContext";
 import { useState } from "react";
 import { Card } from "react-native-paper";
+import TextField from "@/components/TextField";
+import colors from "@/styles/colors";
 
 export default function ReceiveScreen() {
   const router = useRouter();
 
-  const [selectedId, setSelectedId] = useState<string>("");
-  const { users } = useUsers();
+  const [isExtended, setIsExtended] = useState<boolean>(false);
+  const [selectedId, setSelectedId] = useState<string>("0");
 
   const { name } = useLocalSearchParams();
 
-  //return (
-  //  <View style={styles.pageContainer}>
-  //    <FlatList
-  //      data={users. /* specific user */ .receivedEmails}
-  //      keyExtractor={(item: Email) => item.id}
-  //      extraData={selectedId}
-  //      ItemSeparatorComponent={() => <ListItemSeparator color="#3c0d41" />}
-  //      renderItem={({ item }) => (
-  //        <ListItem
-  //          item={item}
-  //          isSelected={item.id === selectedId}
-  //          onPress={/* open page */}
-  //        ></ListItem>
-  //      )}
-  //    />
-  //
-  //    <Card>
-  //      <Card.Title title={/* selectedId to Email title somehow */}/>
-  //      <Card.Content>
-  //        <Text>{/* selectedId to Email body somehow */}</Text>
-  //      </Card.Content>
-  //    </Card>
-  //  </View>
-  //);
+  const { users } = useUsers();
+
+  //const [currentUserIndex, setCurrentUserIndex] = useState<number>(-1);
+  var currentUserIndex = users.findIndex((user) => user.username === name);
+  console.log(currentUserIndex);
+
+  const handleRowPress = (item: Email) => {
+    setSelectedId(item.id);
+  };
+  
+  return (
+    <ScrollView style={{ flexDirection: "column", paddingTop: 75, backgroundColor: colors.darkbackground}} contentContainerStyle={{ flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+      <Text style={{ fontSize: 24, fontWeight: "bold", marginBottom: 10, color: colors.primarylight }}>
+        Received Emails
+      </Text>
+      <FlatList
+        data={users[currentUserIndex].receivedEmails} //look at lesson 12 -- state passthrough
+        keyExtractor={(item: Email) => item.id}
+        extraData={selectedId}
+        ItemSeparatorComponent={() => <ListItemSeparator/>}
+        renderItem={({ item }) => (
+          <ListItem
+            item={item}
+            isSelected={item.id === selectedId}
+            onPress={handleRowPress}
+          ></ListItem>
+        )}
+        style={{height: 300, marginBottom: 50}}
+      />
+
+      <Text style={{ fontSize: 24, fontWeight: "bold", marginBottom: 10, color: colors.primarylight }}>Email Contents</Text>
+      <Card style={{ marginTop: 10, marginBottom: 10, width: 350, height: 600}}>
+        <Card.Title
+          title={users[currentUserIndex].receivedEmails[Number.parseInt(selectedId)].title}
+          titleStyle={{ fontSize: 24, fontWeight: "bold" }}
+          subtitle={"To: " +
+            users[currentUserIndex].receivedEmails[Number.parseInt(selectedId)].to
+          }
+          subtitleStyle={{ fontSize: 18}}
+        />
+        <Card.Content>
+          <Text>
+            {users[currentUserIndex].receivedEmails[Number.parseInt(selectedId)].body}
+          </Text>
+        </Card.Content>
+      </Card>
+    </ScrollView>
+  )
 }
