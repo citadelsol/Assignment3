@@ -12,6 +12,7 @@ import colors from "@/styles/colors";
 
 export default function ReceiveScreen() {
   const router = useRouter();
+  const myArray = [1, 2, 3, 4, 5, 6, 7, 10];
 
   const [isExtended, setIsExtended] = useState<boolean>(false);
   const [selectedId, setSelectedId] = useState<string>("0");

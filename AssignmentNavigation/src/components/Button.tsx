@@ -16,7 +16,7 @@ type propsType = {
 const Button: React.FC<propsType> = ({
   title,
   color = colors.primary,
-  textColor = colors.darkbackground,
+  textColor = colors.lightbackground,
   underlayColor = colors.darkgrey,
   height = 90,
   width = 200,
