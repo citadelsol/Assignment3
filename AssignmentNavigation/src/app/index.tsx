@@ -16,41 +16,21 @@ export default function IndexScreen() {
   const [newPassword, setNewPassword] = useState<string>("");
 
   const { addUser, users } = useUsers();
-  useEffect(() => {
-    addUser({
-      username: "tanav",
-      password: "password123",
-      sentEmails: [
-        {
-          title: "excuse me sir",
-          body: "i think theres someone youve confused me for",
-          from: "tanav",
-          to: "charlie",
-          id: "string",
-        },
-      ],
-      receivedEmails: [
-        {
-          title: "i really dont belong here",
-          body: "im sure youve heard the tune before",
-          from: "charlie",
-          to: "tanav",
-          id: "string",
-        },
-      ],
-    });
-  }, [addUser]);
 
   const openTabNav = () => {
     if (name != "" && password != "") {
       var correctPassword = false;
       for (let i = 0; i < users.length; i++) {
-        if (name == users[i].username) {
-          if (password == users[i].password) {
+        if (name === users[i].username) {
+          if (password === users[i].password) {
+            correctPassword = true;
             setName(name);
             router.push({ pathname: "/(tabs)", params: { name, password } });
-          } else alert("Your username or password is incorrect");
+          }
         }
+      }
+      if (!correctPassword) {
+        alert("Your username or password is incorrect");
       }
     } else alert("Please enter your name and password");
   };
@@ -120,7 +100,7 @@ export default function IndexScreen() {
         },
       ],
     });
-    
+
     addUser({
       username: "tanmay",
       password: "password456",
@@ -131,7 +111,8 @@ export default function IndexScreen() {
           from: "charlie",
           to: "tanav",
           id: "0",
-        },],
+        },
+      ],
       receivedEmails: [
         {
           title: "excuse me sir 7",
@@ -157,11 +138,12 @@ export default function IndexScreen() {
         addUser({
           username: newName,
           password: newPassword,
-          sentEmails: null,
-          receivedEmails: null,
+          sentEmails: [],
+          receivedEmails: [],
         });
         //router.push({ pathname: "/(tabs)", params: { name, password } });
-        console.log("goon created");
+        console.log("account created");
+        alert("Account Created");
       }
     } else alert("Please enter your name and password");
   };

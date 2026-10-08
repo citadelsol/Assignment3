@@ -28,17 +28,35 @@ export default function ReceiveScreen() {
   const handleRowPress = (item: Email) => {
     setSelectedId(item.id);
   };
-  
+
   return (
-    <ScrollView style={{ flexDirection: "column", paddingTop: 75, backgroundColor: colors.darkbackground}} contentContainerStyle={{ flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-      <Text style={{ fontSize: 24, fontWeight: "bold", marginBottom: 10, color: colors.primarylight }}>
+    <ScrollView
+      style={{
+        flexDirection: "column",
+        paddingTop: 75,
+        backgroundColor: colors.darkbackground,
+      }}
+      contentContainerStyle={{
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <Text
+        style={{
+          fontSize: 24,
+          fontWeight: "bold",
+          marginBottom: 10,
+          color: colors.primarylight,
+        }}
+      >
         Received Emails
       </Text>
       <FlatList
         data={users[currentUserIndex].receivedEmails} //look at lesson 12 -- state passthrough
         keyExtractor={(item: Email) => item.id}
         extraData={selectedId}
-        ItemSeparatorComponent={() => <ListItemSeparator/>}
+        ItemSeparatorComponent={() => <ListItemSeparator />}
         renderItem={({ item }) => (
           <ListItem
             item={item}
@@ -46,25 +64,51 @@ export default function ReceiveScreen() {
             onPress={handleRowPress}
           ></ListItem>
         )}
-        style={{height: 300, marginBottom: 50}}
+        style={{ height: 300, marginBottom: 50 }}
       />
 
-      <Text style={{ fontSize: 24, fontWeight: "bold", marginBottom: 10, color: colors.primarylight }}>Email Contents</Text>
-      <Card style={{ marginTop: 10, marginBottom: 10, width: 350, height: 600}}>
+      <Text
+        style={{
+          fontSize: 24,
+          fontWeight: "bold",
+          marginBottom: 10,
+          color: colors.primarylight,
+        }}
+      >
+        Email Contents
+      </Text>
+      <Card
+        style={{ marginTop: 10, marginBottom: 10, width: 350, height: 600 }}
+      >
         <Card.Title
-          title={users[currentUserIndex].receivedEmails[Number.parseInt(selectedId)].title}
-          titleStyle={{ fontSize: 24, fontWeight: "bold" }}
-          subtitle={"To: " +
-            users[currentUserIndex].receivedEmails[Number.parseInt(selectedId)].to
+          title={
+            users[currentUserIndex].receivedEmails.length == 0
+              ? "No Emails Yet"
+              : users[currentUserIndex].receivedEmails[
+                  Number.parseInt(selectedId)
+                ].title
           }
-          subtitleStyle={{ fontSize: 18}}
+          titleStyle={{ fontSize: 24, fontWeight: "bold" }}
+          subtitle={
+            users[currentUserIndex].receivedEmails.length == 0
+              ? "You haven't recieved any emails yet!"
+              : "To: " +
+                users[currentUserIndex].receivedEmails[
+                  Number.parseInt(selectedId)
+                ].to
+          }
+          subtitleStyle={{ fontSize: 18 }}
         />
         <Card.Content>
           <Text>
-            {users[currentUserIndex].receivedEmails[Number.parseInt(selectedId)].body}
+            {users[currentUserIndex].receivedEmails.length == 0
+              ? ""
+              : users[currentUserIndex].receivedEmails[
+                  Number.parseInt(selectedId)
+                ].body}
           </Text>
         </Card.Content>
       </Card>
     </ScrollView>
-  )
+  );
 }

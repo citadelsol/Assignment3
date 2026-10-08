@@ -31,15 +31,17 @@ export default function SendScreen() {
   const handleRowPress = (item: Email) => {
     setSelectedId(item.id);
   };
-  
+
   const handleEmailSend = (to: string, from: string) => {
     var toIndex = users.findIndex((user) => user.username === to);
 
-    if(toIndex === -1) {
-      alert("The user you are trying to send an email to does not exist. Please check the username and try again.");
+    if (toIndex === -1) {
+      alert(
+        "The user you are trying to send an email to does not exist. Please check the username and try again.",
+      );
       return;
     }
-  
+
     users[currentUserIndex].sentEmails.push({
       from: from,
       to: to,
@@ -56,17 +58,35 @@ export default function SendScreen() {
       id: users[toIndex].receivedEmails.length.toString(),
     });
   };
-  
+
   return (
-    <ScrollView style={{ flexDirection: "column", paddingTop: 75, backgroundColor: colors.darkbackground}} contentContainerStyle={{ flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-      <Text style={{ fontSize: 24, fontWeight: "bold", marginBottom: 10, color: colors.primarylight }}>
+    <ScrollView
+      style={{
+        flexDirection: "column",
+        paddingTop: 75,
+        backgroundColor: colors.darkbackground,
+      }}
+      contentContainerStyle={{
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <Text
+        style={{
+          fontSize: 24,
+          fontWeight: "bold",
+          marginBottom: 10,
+          color: colors.primarylight,
+        }}
+      >
         Sent Emails
       </Text>
       <FlatList
         data={users[currentUserIndex].sentEmails} //look at lesson 12 -- state passthrough
         keyExtractor={(item: Email) => item.id}
         extraData={selectedId}
-        ItemSeparatorComponent={() => <ListItemSeparator/>}
+        ItemSeparatorComponent={() => <ListItemSeparator />}
         renderItem={({ item }) => (
           <ListItem
             item={item}
@@ -74,28 +94,66 @@ export default function SendScreen() {
             onPress={handleRowPress}
           ></ListItem>
         )}
-        style={{height: 300, marginBottom: 50}}
+        style={{ height: 300, marginBottom: 50 }}
       />
 
-      <Text style={{ fontSize: 24, fontWeight: "bold", marginBottom: 10, color: colors.primarylight }}>Email Contents</Text>
-      <Card style={{ marginTop: 10, marginBottom: 10, width: 350, height: 600}}>
+      <Text
+        style={{
+          fontSize: 24,
+          fontWeight: "bold",
+          marginBottom: 10,
+          color: colors.primarylight,
+        }}
+      >
+        Email Contents
+      </Text>
+      <Card
+        style={{ marginTop: 10, marginBottom: 10, width: 350, height: 600 }}
+      >
         <Card.Title
-          title={users[currentUserIndex].sentEmails[Number.parseInt(selectedId)].title}
-          titleStyle={{ fontSize: 24, fontWeight: "bold" }}
-          subtitle={"To: " +
-            users[currentUserIndex].sentEmails[Number.parseInt(selectedId)].to
+          title={
+            users[currentUserIndex].sentEmails.length == 0
+              ? "No Emails Sent"
+              : users[currentUserIndex].sentEmails[Number.parseInt(selectedId)]
+                  .title
           }
-          subtitleStyle={{ fontSize: 18}}
+          titleStyle={{ fontSize: 24, fontWeight: "bold" }}
+          subtitle={
+            users[currentUserIndex].sentEmails.length == 0
+              ? "You haven't sent any sent emails yet!"
+              : "To: " +
+                users[currentUserIndex].sentEmails[Number.parseInt(selectedId)]
+                  .to
+          }
+          subtitleStyle={{ fontSize: 18 }}
         />
         <Card.Content>
           <Text>
-            {users[currentUserIndex].sentEmails[Number.parseInt(selectedId)].body}
+            {users[currentUserIndex].sentEmails.length == 0
+              ? ""
+              : users[currentUserIndex].sentEmails[Number.parseInt(selectedId)]
+                  .body}
           </Text>
         </Card.Content>
       </Card>
 
-      <View style={{paddingTop: 50, alignItems: "center", justifyContent: "center"}}>
-        <Text style={{ fontSize: 24, fontWeight: "bold", marginBottom: 10, color: colors.primarylight }}>New Email</Text>
+      <View
+        style={{
+          paddingTop: 50,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Text
+          style={{
+            fontSize: 24,
+            fontWeight: "bold",
+            marginBottom: 10,
+            color: colors.primarylight,
+          }}
+        >
+          New Email
+        </Text>
         <TextField
           placeholder="Recepient Username"
           value={recepient}
@@ -120,5 +178,5 @@ export default function SendScreen() {
         ></Button>
       </View>
     </ScrollView>
-  )
-};
+  );
+}

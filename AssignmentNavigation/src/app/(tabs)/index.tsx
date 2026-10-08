@@ -10,7 +10,7 @@ export default function IndexScreen() {
   console.log(name);
 
   return (
-    <View style={styles.pageContainer}>
+    <View style={[styles.pageContainer, { flexDirection: "column" }]}>
       <Button
         title="Send/Sent Emails"
         onPress={() => {
@@ -21,6 +21,12 @@ export default function IndexScreen() {
         title="Received Emails"
         onPress={() => {
           router.push({ pathname: "/receive", params: { name } });
+        }}
+      ></Button>
+      <Button
+        title="Log Out"
+        onPress={() => {
+          router.dismiss(2);
         }}
       ></Button>
     </View>
