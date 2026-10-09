@@ -11,9 +11,6 @@ import TextField from "@/components/TextField";
 import Button from "@/components/Button";
 
 export default function SendScreen() {
-  const router = useRouter();
-
-  const [isExtended, setIsExtended] = useState<boolean>(false);
   const [selectedId, setSelectedId] = useState<string>("0");
 
   const { name } = useLocalSearchParams();

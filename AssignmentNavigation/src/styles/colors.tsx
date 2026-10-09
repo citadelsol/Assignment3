@@ -1,14 +1,13 @@
 // color.tsx
 const colors = {
-  primary: "#be003f", // Main app color
-  secondary: "#be3764", // Accent color
-  primarylight: "#e8c8d3",
-  lightbackground: "#fdc7d5", // Background color
-  darkbackground: "#2e252a",
-  mediumgrey: "#2c2c2c",
-  darkgrey: "#1f1e1e",
-  textondark: "#310312",
-  text: "#310312",
+  primary: "#00BFB4", // Main app color
+  secondary: "#008E89", // Accent color
+  primarylight: "#C8E8DD",
+  lightbackground: "#25292E", // Background color
+  darkbackground: "#25292E",
+  mediumgrey: "#949597",
+  darkgrey: "#626869",
+  textondark: "#eeeeee",
 };
 
 export default colors;

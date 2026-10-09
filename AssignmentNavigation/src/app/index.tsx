@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 24,
     fontWeight: "bold",
-    color: colors.text,
+    color: colors.textondark,
     marginBottom: 20,
   },
 });

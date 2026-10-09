@@ -26,7 +26,7 @@ export default function IndexScreen() {
       <Button
         title="Log Out"
         onPress={() => {
-          router.dismiss(2);
+          router.dismissAll();
         }}
       ></Button>
     </View>
