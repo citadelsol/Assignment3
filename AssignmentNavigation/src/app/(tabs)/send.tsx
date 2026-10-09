@@ -12,9 +12,7 @@ import Button from "@/components/Button";
 
 export default function SendScreen() {
   const [selectedId, setSelectedId] = useState<string>("0");
-
   const { name } = useLocalSearchParams();
-
   const { users } = useUsers();
 
   //const [currentUserIndex, setCurrentUserIndex] = useState<number>(-1);

@@ -19,7 +19,7 @@ type propsType = {
 
 const TextField: React.FC<propsType> = ({
   placeholder,
-  placeholderTextColor = colors.text,
+  placeholderTextColor = colors.textondark,
   borderColor = colors.primary,
   value,
   onChangeText,
@@ -28,7 +28,10 @@ const TextField: React.FC<propsType> = ({
   return (
     <View>
       <TextInput
-        style={[defaultStyles.inputBoxes, { borderColor: borderColor, height: height }]}
+        style={[
+          defaultStyles.inputBoxes,
+          { borderColor: borderColor, height: height },
+        ]}
         placeholder={placeholder}
         placeholderTextColor={placeholderTextColor}
         value={value}

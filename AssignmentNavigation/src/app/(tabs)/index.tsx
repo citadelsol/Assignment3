@@ -6,7 +6,6 @@ import Button from "@/components/Button";
 export default function IndexScreen() {
   const router = useRouter();
   const { name } = useLocalSearchParams();
-
   console.log(name);
 
   return (
