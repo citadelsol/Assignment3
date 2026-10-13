@@ -29,6 +29,7 @@ export default function SendScreen() {
   const [emailUpdate, setEmailUpdate] = useState(0);
 
   useEffect(() => {
+    //ensures immediate update of liost of emails when sending a new email
     setSentEmails([...users[currentUserIndex].sentEmails]);
   }, [users, currentUserIndex, emailUpdate]);
 
