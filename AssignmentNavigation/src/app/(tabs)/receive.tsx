@@ -9,12 +9,11 @@ import { useState } from "react";
 import { Card } from "react-native-paper";
 import TextField from "@/components/TextField";
 import colors from "@/styles/colors";
+import defaultStyles from "@/styles/defaultStyles";
 
 export default function ReceiveScreen() {
   const [selectedId, setSelectedId] = useState<string>("0");
-
   const { name } = useLocalSearchParams();
-
   const { users } = useUsers();
 
   //const [currentUserIndex, setCurrentUserIndex] = useState<number>(-1);
@@ -27,52 +26,28 @@ export default function ReceiveScreen() {
 
   return (
     <ScrollView
-      style={{
-        flexDirection: "column",
-        paddingTop: 75,
-        backgroundColor: colors.darkbackground,
-      }}
+      style={defaultStyles.Scrollview}
       contentContainerStyle={{
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
       }}
     >
-      <Text
-        style={{
-          fontSize: 24,
-          fontWeight: "bold",
-          marginBottom: 10,
-          color: colors.primarylight,
-        }}
-      >
-        Received Emails
-      </Text>
-      <FlatList
-        data={users[currentUserIndex].receivedEmails} //look at lesson 12 -- state passthrough
-        keyExtractor={(item: Email) => item.id}
-        extraData={selectedId}
-        ItemSeparatorComponent={() => <ListItemSeparator />}
-        renderItem={({ item }) => (
-          <ListItem
-            item={item}
-            isSelected={item.id === selectedId}
-            onPress={handleRowPress}
-          ></ListItem>
-        )}
-        style={{ height: 300, marginBottom: 50 }}
-      />
+      <Text style={defaultStyles.titleText}>Received Emails</Text>
+      <ScrollView style={{ height: 300, marginBottom: 20 }} nestedScrollEnabled>
+        {users[currentUserIndex].receivedEmails.map((item) => (
+          <View key={item.id}>
+            <ListItem
+              item={item}
+              isSelected={item.id === selectedId}
+              onPress={handleRowPress}
+            />
+            <ListItemSeparator />
+          </View>
+        ))}
+      </ScrollView>
 
-      <Text
-        style={{
-          fontSize: 24,
-          fontWeight: "bold",
-          marginBottom: 10,
-          color: colors.primarylight,
-        }}
-      >
-        Email Contents
-      </Text>
+      <Text style={defaultStyles.titleText}>Email Contents</Text>
       <Card
         style={{ marginTop: 10, marginBottom: 10, width: 350, height: 600 }}
       >

@@ -2,6 +2,7 @@
 import { StyleSheet, Text, TouchableHighlight } from "react-native";
 import React from "react";
 import colors from "@/styles/colors";
+import defaultStyles from "@/styles/defaultStyles";
 
 type propsType = {
   title: string;
@@ -16,7 +17,7 @@ type propsType = {
 const Button: React.FC<propsType> = ({
   title,
   color = colors.primary,
-  textColor = colors.lightbackground,
+  textColor = colors.background,
   underlayColor = colors.darkgrey,
   height = 90,
   width = 200,
@@ -25,33 +26,17 @@ const Button: React.FC<propsType> = ({
   return (
     <TouchableHighlight
       style={[
-        styles.buttonContainer,
+        defaultStyles.buttonContainer,
         { backgroundColor: color, height: height, width: width },
       ]}
       onPress={onPress}
       underlayColor={underlayColor}
     >
-      <Text style={[styles.buttonText, { color: textColor }]}>{title}</Text>
+      <Text style={[defaultStyles.buttonText, { color: textColor }]}>
+        {title}
+      </Text>
     </TouchableHighlight>
   );
 };
 
 export default Button;
-
-const styles = StyleSheet.create({
-  buttonContainer: {
-    borderWidth: 2,
-    borderRadius: 10,
-    borderColor: colors.darkgrey,
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: 10,
-    marginHorizontal: 5,
-  },
-  buttonText: {
-    fontSize: 32,
-    fontStyle: "italic",
-    fontWeight: "600",
-    textAlign: "center",
-  },
-});

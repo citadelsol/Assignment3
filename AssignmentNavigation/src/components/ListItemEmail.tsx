@@ -44,7 +44,7 @@ const ListItem: React.FC<propsType> = ({ item, isSelected, onPress }) => {
         style={[
           styles.titleText,
           {
-            color: isSelected ? colors.primarylight : colors.darkgrey,
+            color: isSelected ? colors.text : colors.darkgrey,
           },
         ]}
       >
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   text: {
-    color: colors.primarylight,
+    color: colors.text,
     fontSize: 20,
   },
 });

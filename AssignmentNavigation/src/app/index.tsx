@@ -51,7 +51,6 @@ export default function IndexScreen() {
           sentEmails: [],
           receivedEmails: [],
         });
-        //router.push({ pathname: "/(tabs)", params: { name, password } });
         console.log("account created");
         alert("Account Created");
       } else {
@@ -61,6 +60,7 @@ export default function IndexScreen() {
   };
   return (
     <View style={styles.container}>
+      <Text style={styles.text}>EMAIL</Text>
       <Text style={styles.text}>Login</Text>
       <TextField placeholder="Username" value={name} onChangeText={setName} />
 
@@ -94,14 +94,14 @@ export default function IndexScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.lightbackground,
+    backgroundColor: colors.background,
     justifyContent: "center",
     alignItems: "center",
   },
   text: {
     fontSize: 24,
     fontWeight: "bold",
-    color: colors.textondark,
+    color: colors.text,
     marginBottom: 20,
   },
 });
