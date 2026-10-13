@@ -1,3 +1,7 @@
+{/* Everything in this file was learnt from this doc in schoology:
+   https://docs.google.com/document/d/1lfMIr0YcjwTdNxrW2KgM9l8PeeGNIkXr7WqgG2RaA14/edit?tab=t.0 
+   Basically, learnt how to make an array of users accessable from anywhere in the project */}
+
 import {
   createContext,
   useCallback,

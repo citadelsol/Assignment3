@@ -16,6 +16,9 @@ export default function SendScreen() {
   const { name } = useLocalSearchParams();
   const { users } = useUsers();
 
+  /* Learnt to find the index of an item in an array based on its characteristics
+    from Mozilla Web Docs documentation on the function: 
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex */
   var currentUserIndex = users.findIndex((user) => user.username === name);
   console.log(currentUserIndex);
 
@@ -26,9 +29,7 @@ export default function SendScreen() {
   const [emailUpdate, setEmailUpdate] = useState(0);
 
   useEffect(() => {
-    if (currentUserIndex !== -1) {
-      setSentEmails([...users[currentUserIndex].sentEmails]);
-    }
+    setSentEmails([...users[currentUserIndex].sentEmails]);
   }, [users, currentUserIndex, emailUpdate]);
 
   const handleRowPress = (item: Email) => {
@@ -38,7 +39,7 @@ export default function SendScreen() {
   const handleEmailSend = (to: string, from: string) => {
     var toIndex = users.findIndex((user) => user.username === to);
 
-    if (toIndex === -1) {
+    if (toIndex == -1) {
       alert(
         "The user you are trying to send an email to does not exist. Please check the username and try again.",
       );
@@ -65,6 +66,9 @@ export default function SendScreen() {
   };
 
   return (
+    /* Learnt to have an scrolling webpage from finding ScrollView in the React Native documentation:
+      https://reactnative.dev/docs/scrollview
+    */
     <ScrollView
       style={defaultStyles.Scrollview}
       contentContainerStyle={{
@@ -88,6 +92,11 @@ export default function SendScreen() {
       </ScrollView>
 
       <Text style={defaultStyles.titleText}>Email Contents</Text>
+      {/* Learnt to use the Card component from the React Native Paper documentation and
+          the slides we did in class:
+          https://docs.google.com/presentation/d/1kzSMMo0KrM_8sONnmmh5pssPPl659rP0Ae7QhpfDlYU/edit?slide=id.g3fb79187725_7_0#slide=id.g3fb79187725_7_0 (Slide 8)
+          https://oss.callstack.com/react-native-paper/docs/components/Card/Card
+      */}
       <Card
         style={{ marginTop: 10, marginBottom: 10, width: 350, height: 600 }}
       >

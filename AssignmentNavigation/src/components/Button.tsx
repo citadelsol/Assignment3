@@ -1,4 +1,3 @@
-// rnfes
 import { StyleSheet, Text, TouchableHighlight } from "react-native";
 import React from "react";
 import colors from "@/styles/colors";
@@ -6,8 +5,8 @@ import defaultStyles from "@/styles/defaultStyles";
 
 type propsType = {
   title: string;
-  color?: string; // optional prop, we will give it a default value
-  textColor?: string; // optional
+  color?: string;
+  textColor?: string;
   underlayColor?: string;
   onPress: () => void;
   height?: number;

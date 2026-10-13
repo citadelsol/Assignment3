@@ -1,11 +1,6 @@
 import colors from "@/styles/colors";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
-// declare data type for props here
-// Denna recognises that this seems silly to declare this here as well
-// We will learn late rthis week how to declare in externally
-
-//datatype for each item in  a row of the Flatlist
 type User = {
   username: string;
   password: string;
@@ -20,8 +15,6 @@ type Email = {
   to: string;
   id: string;
 };
-// create a datatype for the props. Notice, one of the items
-// is of type dataType
 
 type propsType = {
   item: Email;

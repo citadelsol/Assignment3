@@ -25,6 +25,9 @@ export default function IndexScreen() {
       <Button
         title="Log Out"
         onPress={() => {
+          //Learnt how to dismiss all previous screens and go back to the login screen
+          //from the Expo documentation on 'Stack', 'subheading dismissAll action': 
+          // https://docs.expo.dev/router/advanced/stack/
           router.dismissAll();
         }}
       ></Button>

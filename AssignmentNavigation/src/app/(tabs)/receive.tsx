@@ -16,7 +16,9 @@ export default function ReceiveScreen() {
   const { name } = useLocalSearchParams();
   const { users } = useUsers();
 
-  //const [currentUserIndex, setCurrentUserIndex] = useState<number>(-1);
+  {/* Learnt to find the index of an item in an array based on its characteristics
+    from Mozilla Web Docs documentation on the function: 
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex */}
   var currentUserIndex = users.findIndex((user) => user.username === name);
   console.log(currentUserIndex);
 
@@ -25,6 +27,9 @@ export default function ReceiveScreen() {
   };
 
   return (
+    /* Learnt to have an scrolling webpage from finding ScrollView in the React Native documentation:
+      https://reactnative.dev/docs/scrollview
+    */
     <ScrollView
       style={defaultStyles.Scrollview}
       contentContainerStyle={{
@@ -48,6 +53,11 @@ export default function ReceiveScreen() {
       </ScrollView>
 
       <Text style={defaultStyles.titleText}>Email Contents</Text>
+      {/* Learnt to use the Card component from the React Native Paper documentation and
+          the slides we did in class:
+          https://docs.google.com/presentation/d/1kzSMMo0KrM_8sONnmmh5pssPPl659rP0Ae7QhpfDlYU/edit?slide=id.g3fb79187725_7_0#slide=id.g3fb79187725_7_0 (Slide 8)
+          https://oss.callstack.com/react-native-paper/docs/components/Card/Card
+      */}
       <Card
         style={{ marginTop: 10, marginBottom: 10, width: 350, height: 600 }}
       >
