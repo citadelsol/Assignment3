@@ -28,7 +28,7 @@ export default function IndexScreen() {
         const sampleUserData = await response.json();
         addUser({
           username: sampleUserData[i - 1].username,
-          password: sampleUserData[i - 1].company.name,
+          password: sampleUserData[i - 1].address.city,
           sentEmails: [],
           receivedEmails: [],
         });
