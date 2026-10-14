@@ -1,6 +1,7 @@
 import Button from "@/components/Button";
 import TextField from "@/components/TextField";
 import colors from "@/styles/colors";
+import defaultStyles from "@/styles/defaultStyles";
 import { useUsers } from "@/UsersContext";
 import { UsersProvider, User, Email } from "@/UsersContext";
 import { useRouter } from "expo-router";
@@ -21,14 +22,13 @@ export default function IndexScreen() {
     const fetchData = async () => {
       for (let i = 1; i <= 10; i++) {
         const response = await fetch(
-          "https://jsonplaceholder.typicode.com/users/${i}",
+          "https://jsonplaceholder.typicode.com/users",
         );
 
         const sampleUserData = await response.json();
-
         addUser({
-          username: sampleUserData.username,
-          password: sampleUserData.company.name,
+          username: sampleUserData[i - 1].username,
+          password: sampleUserData[i - 1].company.name,
           sentEmails: [],
           receivedEmails: [],
         });
@@ -80,9 +80,9 @@ export default function IndexScreen() {
     } else alert("Please enter your name and password");
   };
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>EMAIL</Text>
-      <Text style={styles.text}>Login</Text>
+    <View style={defaultStyles.pageContainer}>
+      <Text style={defaultStyles.titleText}>EMAIL</Text>
+      <Text style={defaultStyles.titleText}>Login</Text>
       <TextField placeholder="Username" value={name} onChangeText={setName} />
 
       <TextField
@@ -94,7 +94,9 @@ export default function IndexScreen() {
       <Button title="Continue" onPress={openTabNav} />
 
       {/*Create account below and login above */}
-      <Text style={[styles.text, { paddingTop: 50 }]}>Create Account</Text>
+      <Text style={[defaultStyles.titleText, { paddingTop: 50 }]}>
+        Create Account
+      </Text>
       <TextField
         placeholder="Username"
         value={newName}
@@ -111,18 +113,3 @@ export default function IndexScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  text: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: colors.text,
-    marginBottom: 20,
-  },
-});

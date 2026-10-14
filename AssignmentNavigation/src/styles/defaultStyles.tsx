@@ -7,7 +7,6 @@ const defaultStyles = StyleSheet.create({
     backgroundColor: colors.background,
     justifyContent: "center",
     alignItems: "center",
-    flexDirection: "row",
   },
   titleText: {
     fontSize: 24,
