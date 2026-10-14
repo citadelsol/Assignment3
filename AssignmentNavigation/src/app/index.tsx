@@ -17,6 +17,27 @@ export default function IndexScreen() {
 
   const { addUser, users } = useUsers();
 
+  useEffect(() => {
+    const fetchData = async () => {
+      for (let i = 1; i <= 10; i++) {
+        const response = await fetch(
+          "https://jsonplaceholder.typicode.com/users/${i}",
+        );
+
+        const sampleUserData = await response.json();
+
+        addUser({
+          username: sampleUserData.username,
+          password: sampleUserData.company.name,
+          sentEmails: [],
+          receivedEmails: [],
+        });
+      }
+    };
+
+    fetchData();
+  }, []);
+
   const openTabNav = () => {
     if (name != "" && password != "") {
       var correctPassword = false;
