@@ -16,9 +16,11 @@ export default function ReceiveScreen() {
   const { name } = useLocalSearchParams();
   const { users } = useUsers();
 
-  {/* Learnt to find the index of an item in an array based on its characteristics
+  {
+    /* Learnt to find the index of an item in an array based on its characteristics
     from Mozilla Web Docs documentation on the function: 
-    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex */}
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex */
+  }
   var currentUserIndex = users.findIndex((user) => user.username === name);
   console.log(currentUserIndex);
 
@@ -39,6 +41,10 @@ export default function ReceiveScreen() {
       }}
     >
       <Text style={defaultStyles.titleText}>Received Emails</Text>
+
+      {/* Learnt how to make the nested scrolling components work together and take
+      input from an array from ChatGPT https://chatgpt.com/share/6acebeda-0ae8-83ea-9623-8435d8018276
+      */}
       <ScrollView style={{ height: 300, marginBottom: 20 }} nestedScrollEnabled>
         {users[currentUserIndex].receivedEmails.map((item) => (
           <View key={item.id}>

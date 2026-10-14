@@ -25,11 +25,14 @@ export default function SendScreen() {
   const [recepient, setRecepient] = useState<string>("");
   const [newEmailTitle, setNewEmailTitle] = useState<string>("");
   const [newEmailBody, setNewEmailBody] = useState<string>("");
+  //state value of current sent emails, which is a list of email objects
   const [sentEmails, setSentEmails] = useState<Email[]>([]);
   const [emailUpdate, setEmailUpdate] = useState(0);
 
+  //Learnt using useEffect to recognize updating an array from ChatGPT
+  //https://chatgpt.com/share/6acec271-5290-83e9-a250-57f1124ff7a0
   useEffect(() => {
-    //ensures immediate update of liost of emails when sending a new email
+    //ensures immediate update of list of emails when sending a new email
     setSentEmails([...users[currentUserIndex].sentEmails]);
   }, [users, currentUserIndex, emailUpdate]);
 
@@ -79,6 +82,9 @@ export default function SendScreen() {
       }}
     >
       <Text style={defaultStyles.titleText}>Sent Emails</Text>
+      {/* Learnt how to make the nested scrolling components work together and take
+      input from an array from ChatGPT https://chatgpt.com/share/6acebeda-0ae8-83ea-9623-8435d8018276
+      */}
       <ScrollView style={{ height: 300, marginBottom: 20 }} nestedScrollEnabled>
         {sentEmails.map((item) => (
           <View key={item.id}>
